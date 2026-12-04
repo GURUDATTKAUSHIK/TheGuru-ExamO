@@ -1,0 +1,144 @@
+/* ============================================================================
+ * TheGuru-ExamO v7.1 — System Health Troubleshooter & Auto-Repair Stylesheet
+ * ============================================================================
+ * Strict .doc7-* namespace — matches Unified Midnight Indigo / Cyan / Teal DNA.
+ */
+
+.doc7-card {
+  border-color: rgba(16, 185, 129, 0.52) !important;
+}
+
+.doc7-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.doc7-score-band {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(9, 13, 26, 0.94) 0%, rgba(18, 38, 82, 0.90) 60%, rgba(12, 92, 99, 0.88) 100%);
+  color: #f8fafc;
+  border: 1px solid rgba(125, 211, 252, 0.34);
+  margin-bottom: 12px;
+}
+
+.doc7-gauge {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 78px;
+}
+.doc7-gauge svg {
+  width: 78px;
+  height: 78px;
+  transform: rotate(-90deg);
+}
+.doc7-gauge-bg { fill: none; stroke: rgba(148, 163, 184, 0.25); stroke-width: 7; }
+.doc7-gauge-fg { fill: none; stroke: #10b981; stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset 0.5s ease, stroke 0.3s ease; }
+.doc7-gauge-txt {
+  position: absolute;
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.doc7-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.doc7-kpi {
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.doc7-kpi span { display: block; font-size: 0.7rem; font-weight: 800; color: var(--text-2); text-transform: uppercase; }
+.doc7-kpi strong { display: block; font-size: 1.16rem; margin-top: 2px; color: var(--text); }
+.doc7-kpi.is-ok strong { color: #10b981; }
+.doc7-kpi.is-warn strong { color: #f59e0b; }
+.doc7-kpi.is-bad strong { color: #f43f5e; }
+
+.doc7-issue-list {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.doc7-issue {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 13px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  border-left: 4px solid #10b981;
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.doc7-issue.sev-critical { border-left-color: #f43f5e; background: rgba(244, 63, 94, 0.08); }
+.doc7-issue.sev-warn     { border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.08); }
+.doc7-issue.sev-info     { border-left-color: #0ea5e9; background: rgba(14, 165, 233, 0.08); }
+
+.doc7-fix-panel {
+  padding: 13px 15px;
+  border-radius: 15px;
+  background: var(--surface-2);
+  border: 1.5px dashed rgba(14, 165, 233, 0.48);
+  margin-top: 10px;
+}
+.doc7-fix-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+.doc7-fix-opt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.doc7-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: rgba(16, 185, 129, 0.16);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.42);
+  cursor: pointer;
+}
+.doc7-pill-badge.is-warn {
+  background: rgba(245, 158, 11, 0.16);
+  color: #f59e0b;
+  border-color: rgba(245, 158, 11, 0.48);
+}
+
+@media (max-width: 640px) {
+  .doc7-score-band { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+}

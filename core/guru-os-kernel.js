@@ -97,6 +97,20 @@
       openMethod: 'open',
       deepLinkTab: 'pdf',
       desc: 'Crash-free Web Worker + Disk-Spill PDF studio: True Hybrid Vector compression, Exam KB Presets, Before/After preview & live Shayari stage (0 KB idle RAM).'
+    },
+    {
+      id: 'v70-doctor',
+      name: 'System Health & Sheet Troubleshooter',
+      icon: '🩺',
+      version: '7.1.0',
+      slot: 'admin-controls',
+      loadMode: 'lazy',
+      enabled: true,
+      order: 60,
+      css: './modules/guru-v70-doctor.css',
+      js: './modules/guru-v70-doctor.js',
+      globalExport: 'GuruDoctor',
+      desc: 'Live Admin health monitor & safe auto-repair for Google Sheets redundant/duplicate/blank rows, orphaned Drive files & local RAM/IndexedDB (0 KB idle RAM for students).'
     }
   ];
 
