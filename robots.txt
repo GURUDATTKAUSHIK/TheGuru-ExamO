@@ -1,3 +1,5 @@
+# TheGuru-ExamO — Public Google Search Indexing Enabled (v6.2.1)
 User-agent: *
 Allow: /
+
 Sitemap: https://gurudattkaushik.github.io/TheGuru-ExamO/sitemap.xml

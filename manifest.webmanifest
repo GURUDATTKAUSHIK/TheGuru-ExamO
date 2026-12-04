@@ -1,0 +1,84 @@
+{
+  "id": "./",
+  "name": "TheGuru-ExamO — Pro CBT & Typing Suite",
+  "short_name": "TheGuru-ExamO",
+  "description": "Offline-first CBT Examination Portal, Dynamic Practice Studio, Typing Test Software & Classroom Suite by GuruDatt Kaushik.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#090d1a",
+  "theme_color": "#0f172a",
+  "lang": "en-IN",
+  "categories": [
+    "education",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Student CBT Exams",
+      "short_name": "CBT Exams",
+      "description": "Open Dynamic Student Practice & CBT Portal",
+      "url": "./?tab=student",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Typing Test Studio",
+      "short_name": "Typing Test",
+      "description": "Launch Isolated Zero-Lag Typing Software",
+      "url": "./?tab=typing",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Admin Control Panel",
+      "short_name": "Admin Panel",
+      "description": "Manage Packs, Roster, Drive & Live Controls",
+      "url": "./?tab=admin",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
