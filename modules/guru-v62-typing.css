@@ -1,0 +1,422 @@
+/* ============================================================================
+ * TheGuru-ExamO v6.2 — Phase 4 Isolated Typing Software Stylesheet
+ * ============================================================================
+ * Strict .typ-* CSS namespace — 100% isolated from CBT exam styles.
+ * Mobile auto-fit via --app-vvh / 100dvh + safe-area-inset.
+ */
+
+/* Topbar Typing Launch Pill */
+.typ-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.90), rgba(13, 148, 136, 0.88));
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.typ-nav-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+.typ-nav-btn.hidden { display: none !important; }
+
+/* Full-Screen Isolated Typing Overlay */
+#typOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 7600;
+  width: 100%;
+  height: var(--app-vvh, 100dvh);
+  max-height: var(--app-vvh, 100dvh);
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-top: max(0px, env(safe-area-inset-top));
+  padding-bottom: max(0px, env(safe-area-inset-bottom));
+  padding-left: max(0px, env(safe-area-inset-left));
+  padding-right: max(0px, env(safe-area-inset-right));
+}
+#typOverlay.hidden { display: none !important; }
+
+/* Permanent Top Bar inside Typing Software */
+.typ-hdr {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  background: var(--surface);
+  border-bottom: 1.5px solid var(--border);
+  box-shadow: 0 4px 14px rgba(2, 6, 23, 0.08);
+  z-index: 4;
+}
+.typ-hdr-left, .typ-hdr-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.typ-sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-2);
+  cursor: pointer;
+}
+.typ-sync-pill.pending {
+  border-color: rgba(245, 158, 11, 0.55);
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+}
+html[data-theme="dark"] .typ-sync-pill.pending { color: #fbbf24; }
+.typ-sync-pill.offline {
+  border-color: rgba(244, 63, 94, 0.45);
+  background: rgba(244, 63, 94, 0.12);
+  color: var(--rose);
+}
+
+/* Scrollable Workspace Body */
+.typ-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: clamp(10px, 2vw, 20px);
+}
+.typ-container {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+
+/* Lobby Hero Banner */
+.typ-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: clamp(16px, 2.4vw, 22px);
+  border-radius: 20px;
+  background: linear-gradient(135deg, #090d1a 0%, #1e3a8a 52%, #0d9488 100%);
+  color: #f8fafc;
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  box-shadow: 0 18px 40px -14px rgba(2, 6, 23, 0.5);
+}
+.typ-hero h2 { margin: 4px 0; font-size: clamp(1.2rem, 2.6vw, 1.6rem); color: #ffffff; }
+.typ-hero p { margin: 0; font-size: 0.85rem; color: #cbd5e1; max-width: 62ch; }
+
+/* Setup Grid Cards */
+.typ-card {
+  padding: clamp(14px, 2vw, 18px);
+  border-radius: 18px;
+  background: var(--glass-bg, var(--surface));
+  border: 1px solid var(--glass-border, var(--border));
+  box-shadow: var(--shadow-3d);
+}
+.typ-card h3 {
+  margin: 0 0 10px;
+  font-size: 0.96rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.typ-seg-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.typ-seg-btn {
+  min-height: 38px;
+  padding: 6px 13px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.typ-seg-btn:hover { border-color: var(--primary-2); }
+.typ-seg-btn.active {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.30);
+}
+
+.typ-passage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr));
+  gap: 10px;
+  max-height: 290px;
+  overflow-y: auto;
+  padding: 2px;
+}
+.typ-p-item {
+  padding: 11px 13px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: border-color 0.15s ease, transform 0.14s ease;
+}
+.typ-p-item:hover { border-color: var(--accent); transform: translateY(-2px); }
+.typ-p-item.active {
+  border-color: var(--emerald);
+  background: rgba(16, 185, 129, 0.10);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.24);
+}
+.typ-p-title { font-weight: 800; font-size: 0.88rem; color: var(--text); }
+.typ-p-snippet {
+  font-size: 0.78rem;
+  color: var(--text-2);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ==================== ACTIVE ZERO-LAG TYPING ARENA ==================== */
+.typ-hud {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 8px;
+}
+.typ-stat-box {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  text-align: center;
+}
+.typ-stat-lbl {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-2);
+}
+.typ-stat-val {
+  font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  font-weight: 900;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  margin-top: 2px;
+}
+.typ-stat-box.timer-box {
+  border-color: rgba(14, 165, 233, 0.55);
+  background: rgba(14, 165, 233, 0.08);
+}
+.typ-stat-box.timer-box.urgent {
+  border-color: var(--rose);
+  background: rgba(244, 63, 94, 0.12);
+}
+.typ-stat-box.timer-box.urgent .typ-stat-val { color: var(--rose); }
+
+/* Passage Reading Window — O(1) Class Updates Only */
+.typ-stage-box {
+  position: relative;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  padding: clamp(14px, 2.2vw, 22px);
+  height: clamp(170px, 31dvh, 265px);
+  overflow-y: auto;
+  line-height: 1.95;
+  font-size: var(--typ-font-size, 1.32rem);
+  user-select: none;
+  scroll-behavior: smooth;
+  box-shadow: inset 0 2px 10px rgba(2, 6, 23, 0.06);
+}
+.typ-stage-box.lang-hi {
+  font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif;
+  line-height: 2.15;
+}
+.typ-stage-box.lang-en {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+}
+
+.typ-w {
+  display: inline-block;
+  padding: 1px 4px;
+  margin: 0 2px 3px 0;
+  border-radius: 6px;
+  color: var(--text);
+  transition: none; /* Zero transition lag for 120+ WPM typists */
+}
+.typ-w.cur {
+  background: rgba(37, 99, 235, 0.18);
+  box-shadow: inset 0 -2.5px 0 var(--primary-2);
+  color: var(--text);
+  font-weight: 700;
+}
+.typ-w.cur.wrong-live {
+  background: rgba(244, 63, 94, 0.22);
+  box-shadow: inset 0 -2.5px 0 var(--rose);
+}
+.typ-w.ok { color: #059669; }
+html[data-theme="dark"] .typ-w.ok { color: #34d399; }
+.typ-w.err {
+  color: #e11d48;
+  background: rgba(244, 63, 94, 0.13);
+  text-decoration: underline wavy #e11d48;
+}
+html[data-theme="dark"] .typ-w.err { color: #fb7185; }
+.typ-stage-box.no-highlight .typ-w.cur {
+  background: transparent;
+  box-shadow: none;
+  font-weight: inherit;
+}
+
+/* Dedicated High-Speed Input Box */
+.typ-input-wrap {
+  display: grid;
+  gap: 8px;
+}
+.typ-input {
+  width: 100%;
+  min-height: 60px;
+  padding: 12px 16px;
+  border-radius: 15px;
+  border: 2.5px solid var(--primary-2);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--typ-font-size, 1.32rem);
+  font-weight: 700;
+  outline: none;
+  box-shadow: 0 8px 22px -10px rgba(37, 99, 235, 0.35);
+}
+.typ-input.lang-hi { font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif; }
+.typ-input:focus { border-color: var(--emerald); }
+.typ-input.is-wrong { border-color: var(--rose); background: rgba(244, 63, 94, 0.06); }
+
+/* Visual On-Screen Keyboard Helper (EN QWERTY / Hindi Inscript / Hindi Remington GAIL) */
+.typ-kbd-wrap {
+  padding: 10px;
+  border-radius: 15px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 5px;
+  user-select: none;
+}
+.typ-kbd-wrap.hidden { display: none !important; }
+.typ-kbd-row {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+.typ-key {
+  min-width: 34px;
+  flex: 1 1 0;
+  max-width: 58px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--text);
+  padding: 2px;
+}
+.typ-key .k-sub { font-size: 0.6rem; opacity: 0.62; }
+.typ-key .k-hi { font-size: 0.86rem; color: var(--primary-2); font-family: 'Noto Sans Devanagari', sans-serif; }
+.typ-key.k-wide { max-width: 110px; flex: 1.8 1 0; }
+.typ-key.k-space { max-width: 280px; flex: 5 1 0; }
+.typ-key.k-hint {
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: #ffffff;
+  border-color: #34d399;
+  transform: scale(1.06);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.45);
+}
+.typ-key.k-hint .k-hi, .typ-key.k-hint .k-sub { color: #ffffff; opacity: 1; }
+
+/* ==================== RESULT CERTIFICATE & ERROR DIFF ==================== */
+.typ-res-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 10px;
+}
+.typ-res-kpi {
+  padding: 13px;
+  border-radius: 15px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.typ-res-kpi strong {
+  display: block;
+  font-size: 1.5rem;
+  color: var(--primary);
+  margin-top: 3px;
+}
+.typ-diff-box {
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  max-height: 210px;
+  overflow-y: auto;
+  line-height: 1.9;
+  font-size: 0.94rem;
+}
+.typ-diff-ok { color: #059669; margin-right: 5px; }
+.typ-diff-err {
+  display: inline-block;
+  padding: 0 5px;
+  margin: 0 4px 2px 0;
+  border-radius: 6px;
+  background: rgba(244, 63, 94, 0.14);
+  color: #be123c;
+  font-weight: 700;
+}
+html[data-theme="dark"] .typ-diff-err { color: #fda4af; }
+
+.typ-chart-box {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 720px) {
+  .typ-hdr { padding: 7px 10px; }
+  .typ-hud { grid-template-columns: repeat(3, 1fr); }
+  .typ-stage-box { height: clamp(145px, 28dvh, 210px); padding: 12px; }
+  .typ-kbd-wrap { display: none !important; } /* Mobile devices use native virtual keyboard */
+}

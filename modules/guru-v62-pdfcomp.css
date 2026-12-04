@@ -1,0 +1,262 @@
+/* ============================================================================
+ * TheGuru-ExamO v6.2 — Phase 5 Isolated PDF Compressor Studio Stylesheet
+ * ============================================================================
+ * Strict .pdfc-* CSS namespace — 100% isolated from CBT Exam & Typing modules.
+ */
+
+.pdfc-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(139, 92, 246, 0.50);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(109, 40, 217, 0.88));
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  box-shadow: 0 4px 12px rgba(109, 40, 217, 0.28);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.pdfc-nav-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+.pdfc-nav-btn.hidden { display: none !important; }
+
+/* Full-Screen Isolated PDF Studio Overlay */
+#pdfCompOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 7650;
+  width: 100%;
+  height: var(--app-vvh, 100dvh);
+  max-height: var(--app-vvh, 100dvh);
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-top: max(0px, env(safe-area-inset-top));
+  padding-bottom: max(0px, env(safe-area-inset-bottom));
+  padding-left: max(0px, env(safe-area-inset-left));
+  padding-right: max(0px, env(safe-area-inset-right));
+}
+#pdfCompOverlay.hidden { display: none !important; }
+
+body.pdfcomp-active .ambient-3d .orb {
+  animation-play-state: paused !important;
+}
+
+.pdfc-hdr {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  background: var(--surface);
+  border-bottom: 1.5px solid var(--border);
+  box-shadow: 0 4px 14px rgba(2, 6, 23, 0.08);
+  z-index: 4;
+}
+.pdfc-hdr-left, .pdfc-hdr-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pdfc-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: clamp(10px, 2vw, 20px);
+}
+.pdfc-container {
+  width: min(1040px, 100%);
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+
+.pdfc-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: clamp(16px, 2.4vw, 22px);
+  border-radius: 20px;
+  background: linear-gradient(135deg, #090d1a 0%, #3b0764 48%, #1e3a8a 100%);
+  color: #f8fafc;
+  border: 1px solid rgba(196, 181, 253, 0.36);
+  box-shadow: 0 18px 40px -14px rgba(2, 6, 23, 0.5);
+}
+.pdfc-hero h2 { margin: 4px 0; font-size: clamp(1.2rem, 2.6vw, 1.58rem); color: #ffffff; }
+.pdfc-hero p { margin: 0; font-size: 0.85rem; color: #cbd5e1; max-width: 62ch; }
+
+.pdfc-card {
+  padding: clamp(14px, 2vw, 18px);
+  border-radius: 18px;
+  background: var(--glass-bg, var(--surface));
+  border: 1px solid var(--glass-border, var(--border));
+  box-shadow: var(--shadow-3d);
+}
+.pdfc-card h3 {
+  margin: 0 0 10px;
+  font-size: 0.96rem;
+  color: var(--text);
+}
+
+.pdfc-drop {
+  border: 2.5px dashed #8b5cf6;
+  border-radius: 18px;
+  padding: 28px 16px;
+  text-align: center;
+  background: rgba(139, 92, 246, 0.06);
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+.pdfc-drop:hover, .pdfc-drop.over {
+  background: rgba(139, 92, 246, 0.15);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.pdfc-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.pdfc-mode-tile {
+  padding: 11px 13px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color 0.15s ease, transform 0.14s ease, background 0.15s ease;
+}
+.pdfc-mode-tile:hover { border-color: #8b5cf6; transform: translateY(-2px); }
+.pdfc-mode-tile.active {
+  border-color: #8b5cf6;
+  background: rgba(139, 92, 246, 0.14);
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.24);
+}
+.pdfc-mode-tile strong { font-size: 0.88rem; }
+.pdfc-mode-tile span { font-size: 0.74rem; color: var(--text-2); font-weight: 600; }
+
+/* Page Thumbnail Selector Strip */
+.pdfc-pages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 9px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 4px;
+}
+.pdfc-page-tile {
+  position: relative;
+  border-radius: 12px;
+  padding: 6px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  transition: opacity 0.16s ease, border-color 0.16s ease;
+}
+.pdfc-page-tile.is-skipped {
+  opacity: 0.42;
+  border-style: dashed;
+}
+.pdfc-page-thumb {
+  width: 100%;
+  height: 118px;
+  border-radius: 8px;
+  background: #0f172a;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.pdfc-page-thumb img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.pdfc-page-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+.pdfc-mini-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 2px 5px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.pdfc-mini-btn:hover { border-color: var(--accent); }
+
+/* Progress Bar */
+.pdfc-prog-wrap {
+  padding: 14px;
+  border-radius: 15px;
+  background: var(--surface-2);
+  border: 1.5px solid rgba(139, 92, 246, 0.35);
+}
+.pdfc-prog-track {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--bg-2);
+  overflow: hidden;
+  margin: 8px 0;
+}
+.pdfc-prog-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8b5cf6, #0ea5e9, #10b981);
+  transition: width 0.2s ease;
+}
+
+/* Result Comparison Card */
+.pdfc-res-banner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.pdfc-res-box {
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.pdfc-res-box strong {
+  display: block;
+  font-size: 1.38rem;
+  color: var(--primary);
+  margin-top: 2px;
+}
+.pdfc-res-box.saved strong { color: var(--emerald); }

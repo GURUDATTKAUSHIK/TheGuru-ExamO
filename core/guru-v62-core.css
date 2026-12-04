@@ -1,0 +1,383 @@
+/* ============================================================================
+ * TheGuru-ExamO v6.2 — Part 1B Core Foundation Stylesheet
+ * ============================================================================
+ * - Permanent Madrigalle Brand Typography across EVERY screen
+ * - Inner-Page Premium Aurora + Glassmorphism + Hover Sheen Effects (60fps GPU)
+ * - Auto-Pause Focus Mode during active CBT Exam / Typing Test
+ * - Bulletproof Mobile Auto-Fit (100dvh + visualViewport --app-vvh + safe-area)
+ * - Chrome PWA Install Pill & Zero-Loop Update Toast
+ */
+
+:root {
+  --font-brand-logo: 'MadrigalleLogo', 'MadrigalleFatExpert', 'Plus Jakarta Sans', serif;
+  --font-brand-accent: 'MadrigalleNocturne', 'MadrigalleExpert', 'Kalam', serif;
+  --app-vvh: 100dvh;
+  --glass-bg: rgba(255, 255, 255, 0.84);
+  --glass-border: rgba(37, 99, 235, 0.16);
+  --glass-sheen: linear-gradient(125deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.04) 48%, rgba(56,189,248,0.12) 100%);
+  --aurora-1: rgba(37, 99, 235, 0.20);
+  --aurora-2: rgba(14, 165, 233, 0.18);
+  --aurora-3: rgba(16, 185, 129, 0.14);
+}
+
+html[data-theme="dark"] {
+  --glass-bg: rgba(15, 23, 42, 0.78);
+  --glass-border: rgba(96, 165, 250, 0.24);
+  --glass-sheen: linear-gradient(125deg, rgba(148,163,184,0.12) 0%, rgba(15,23,42,0.02) 50%, rgba(56,189,248,0.14) 100%);
+  --aurora-1: rgba(59, 130, 246, 0.26);
+  --aurora-2: rgba(45, 212, 191, 0.20);
+  --aurora-3: rgba(139, 92, 246, 0.18);
+}
+
+html[data-theme="sepia"] {
+  --glass-bg: rgba(251, 247, 236, 0.88);
+  --glass-border: rgba(146, 64, 14, 0.20);
+  --glass-sheen: linear-gradient(125deg, rgba(255,255,255,0.42) 0%, rgba(251,247,236,0.05) 55%, rgba(217,119,6,0.10) 100%);
+  --aurora-1: rgba(180, 83, 9, 0.14);
+  --aurora-2: rgba(217, 119, 6, 0.12);
+  --aurora-3: rgba(4, 120, 87, 0.10);
+}
+
+/* ==================== 1. PERMANENT MADRIGALLE BRANDING EVERYWHERE ==================== */
+#topBrandTitle {
+  font-family: var(--font-brand-logo) !important;
+  font-size: clamp(1.22rem, 2.7vw, 1.62rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  line-height: 1.08 !important;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 55%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 3px;
+}
+
+html[data-theme="dark"] #topBrandTitle {
+  background: linear-gradient(135deg, #f8fafc 0%, #7dd3fc 52%, #2dd4bf 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Splash Screen uses Madrigalle Calligraphy */
+#guruSplash .sp-word {
+  font-family: var(--font-brand-logo) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+}
+
+/* Permanent Brand Pill injected into Exam Room, Student Gate, Scorecard & Admin Views */
+.guru-perm-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 6px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(15,23,42,0.92), rgba(30,58,138,0.88));
+  border: 1px solid rgba(125, 211, 252, 0.36);
+  color: #f8fafc;
+  flex: 0 0 auto;
+  user-select: none;
+  box-shadow: 0 4px 12px rgba(2, 6, 23, 0.24);
+}
+.guru-perm-brand img {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  object-fit: cover;
+  display: block;
+}
+.guru-perm-brand-txt {
+  font-family: var(--font-brand-logo);
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(135deg, #ffffff 0%, #bae6fd 58%, #5eead4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+}
+
+.guru-view-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  padding: 7px 12px;
+  border-radius: 14px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.guru-view-ribbon-meta {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ==================== 2. PREMIUM INNER-PAGE LIVING AURORA & GLASS EFFECTS ==================== */
+html[data-effects="ultra"] .ambient-3d .o1 {
+  background: radial-gradient(circle, var(--aurora-1) 0%, transparent 70%);
+  opacity: 0.95;
+}
+html[data-effects="ultra"] .ambient-3d .o2 {
+  background: radial-gradient(circle, var(--aurora-2) 0%, transparent 70%);
+  opacity: 0.92;
+}
+html[data-effects="ultra"] .ambient-3d .o3 {
+  background: radial-gradient(circle, var(--aurora-3) 0%, transparent 70%);
+  opacity: 0.85;
+}
+
+/* Subtle dot-grid architectural texture behind all inner pages */
+html:not([data-effects="minimal"]):not([data-quality="lite"]) body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: radial-gradient(rgba(100, 116, 139, 0.22) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+html[data-theme="dark"]:not([data-effects="minimal"]):not([data-quality="lite"]) body::before {
+  opacity: 0.22;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.28) 1px, transparent 1px);
+}
+
+/* Frosted Glassmorphism + Luminous Hover Sheen on ALL inner containers */
+html:not([data-effects="minimal"]):not([data-quality="lite"]) .seamless-canvas,
+html:not([data-effects="minimal"]):not([data-quality="lite"]) .adm-card,
+html:not([data-effects="minimal"]):not([data-quality="lite"]) .student-gate-card,
+html:not([data-effects="minimal"]):not([data-quality="lite"]) .modal-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: var(--glass-border);
+}
+
+html[data-effects="ultra"] .slice-card,
+html[data-effects="ultra"] .kpi-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+html[data-effects="ultra"] .slice-card::before,
+html[data-effects="ultra"] .kpi-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--glass-sheen);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+html[data-effects="ultra"] .slice-card:hover,
+html[data-effects="ultra"] .kpi-card:hover {
+  transform: translate3d(0, -4px, 0);
+  border-color: var(--accent);
+  box-shadow: 0 16px 32px -14px rgba(14, 165, 233, 0.34), 0 0 0 1px rgba(56, 189, 248, 0.22);
+}
+html[data-effects="ultra"] .slice-card:hover::before,
+html[data-effects="ultra"] .kpi-card:hover::before {
+  opacity: 1;
+}
+
+/* Smooth Morph-In when switching views or admin tabs */
+@keyframes v62MorphIn {
+  from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.992); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+html:not([data-effects="minimal"]):not([data-quality="lite"]) .v62-morph-in {
+  animation: v62MorphIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Balanced mode keeps clean glass without backdrop blur overhead on low-RAM phones */
+html[data-effects="balanced"] .seamless-canvas,
+html[data-effects="balanced"] .adm-card,
+html[data-effects="balanced"] .student-gate-card,
+html[data-effects="balanced"] .slice-card,
+html[data-effects="balanced"] .kpi-card {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Strict Focus Mode: auto-pause ALL decorative effects during active exam or typing test */
+body.exam-active::before,
+body.typing-active::before,
+html[data-effects="minimal"] .ambient-3d {
+  display: none !important;
+}
+body.exam-active .ambient-3d .orb,
+body.typing-active .ambient-3d .orb {
+  animation-play-state: paused !important;
+}
+
+/* ==================== 3. BULLETPROOF MOBILE AUTO-FIT ENGINE ==================== */
+html, body {
+  min-height: var(--app-vvh, 100dvh);
+  overscroll-behavior-y: contain;
+}
+
+/* Exam overlay always matches exact live visualViewport height (keyboard & nav-bar safe!) */
+body.exam-active {
+  height: var(--app-vvh, 100dvh) !important;
+  max-height: var(--app-vvh, 100dvh) !important;
+}
+#examOverlay {
+  height: var(--app-vvh, 100dvh) !important;
+  max-height: var(--app-vvh, 100dvh) !important;
+  padding-top: max(0px, env(safe-area-inset-top));
+  padding-bottom: max(0px, env(safe-area-inset-bottom));
+  padding-left: max(0px, env(safe-area-inset-left));
+  padding-right: max(0px, env(safe-area-inset-right));
+}
+.modal-card {
+  max-height: calc(var(--app-vvh, 100dvh) - 24px) !important;
+}
+
+/* Prevent horizontal clipping or hidden bottom bars on narrow phones (320px - 820px) */
+@media (max-width: 820px) {
+  #topBar {
+    padding: max(8px, env(safe-area-inset-top)) 10px 8px 10px !important;
+    gap: 7px !important;
+  }
+  .brand-cube {
+    width: 34px !important;
+    height: 34px !important;
+    flex: 0 0 34px !important;
+  }
+  #topBrandTitle {
+    font-size: 1.24rem !important;
+  }
+  .top-tools {
+    display: flex;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 5px;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .top-tools::-webkit-scrollbar { display: none; }
+  .tool-sel {
+    flex: 0 0 auto;
+    font-size: 0.76rem;
+    min-height: 34px;
+  }
+  #appMain {
+    padding: 10px 8px calc(28px + env(safe-area-inset-bottom)) !important;
+  }
+  .exam-hdr {
+    flex-wrap: nowrap !important;
+    min-height: 48px;
+  }
+  .guru-perm-brand {
+    padding: 2px 7px 2px 4px;
+  }
+  .guru-perm-brand img {
+    width: 18px;
+    height: 18px;
+  }
+  .guru-perm-brand-txt {
+    font-size: 0.8rem;
+  }
+  .exam-title {
+    max-width: 24vw !important;
+    font-size: 0.76rem !important;
+  }
+  .exam-ftr {
+    flex-wrap: nowrap !important;
+    gap: 4px !important;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom)) !important;
+  }
+  .exam-ftr-group {
+    gap: 4px !important;
+  }
+  .exam-ftr .btn {
+    min-height: 42px !important;
+    padding: 6px 8px !important;
+    font-size: 0.74rem !important;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 390px) {
+  .exam-title { display: none !important; }
+  .exam-ftr .btn { padding: 6px 6px !important; font-size: 0.7rem !important; }
+}
+
+/* ==================== 4. PWA INSTALL BUTTON & UPDATE BANNER ==================== */
+#btnPwaInstall {
+  min-height: 36px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(45, 212, 191, 0.55);
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0d9488 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.76rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.32);
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+#btnPwaInstall:hover { transform: translateY(-1px); filter: brightness(1.08); }
+#btnPwaInstall.hidden { display: none !important; }
+
+#v62UpdateBar {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 9200;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.96);
+  color: #f8fafc;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.48);
+  font-size: 0.82rem;
+  font-weight: 700;
+  max-width: 94vw;
+}
+#v62UpdateBar.hidden { display: none !important; }
+
+/* Admin v6.2 Core Foundation Health Card */
+.v62-health-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.v62-health-chip {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+}
+.v62-health-chip strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--primary);
+  margin-top: 2px;
+}
