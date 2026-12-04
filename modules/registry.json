@@ -1,0 +1,91 @@
+[
+  {
+    "id": "v70-shayari",
+    "name": "Kinetic Shayari & Quotes Studio",
+    "icon": "✨",
+    "version": "7.0.0",
+    "slot": "home-ribbon",
+    "loadMode": "eager",
+    "enabled": true,
+    "order": 10,
+    "css": "./modules/guru-v70-shayari.css",
+    "js": "./modules/guru-v70-shayari.js",
+    "desc": "Template-driven moving Shayari ribbon + PDF processing flasher + 1-click branded card exporter."
+  },
+  {
+    "id": "phase2-student",
+    "name": "Dynamic Student Zone & Roster Importer",
+    "icon": "🎓",
+    "version": "6.2.6",
+    "slot": "student-hub",
+    "loadMode": "eager",
+    "enabled": true,
+    "order": 20,
+    "css": "./modules/guru-v62-phase2.css",
+    "js": "./modules/guru-v62-phase2.js",
+    "desc": "Custom question sets, CAPITAL Name Gate, Progress Rings & Excel/CSV Roster Importer."
+  },
+  {
+    "id": "phase3-media",
+    "name": "3D Coverflow Gallery, Cropper & Drive Hub",
+    "icon": "🖼️",
+    "version": "6.2.3",
+    "slot": "home-ribbon",
+    "loadMode": "eager",
+    "enabled": true,
+    "order": 30,
+    "css": "./modules/guru-v62-phase3.css",
+    "js": "./modules/guru-v62-phase3.js",
+    "desc": "Instant local WebP cropper, 3D interactive gallery & Google Drive Command Center."
+  },
+  {
+    "id": "phase4-typing",
+    "name": "Pro Typing Studio v7.0",
+    "shortLabel": "Typing Studio",
+    "icon": "⌨️",
+    "version": "7.0.0",
+    "slot": "topbar-dock",
+    "styleVariant": "teal",
+    "loadMode": "lazy",
+    "enabled": true,
+    "order": 40,
+    "css": [
+      "./modules/guru-v70-typing.css",
+      "./modules/guru-v70-typing-pro.css"
+    ],
+    "js": [
+      "./modules/guru-v70-typing-data.js",
+      "./modules/guru-v70-typing.js",
+      "./modules/guru-v70-typing-pro.js"
+    ],
+    "globalExport": "GuruTyping",
+    "openMethod": "open",
+    "deepLinkTab": "typing",
+    "desc": "Flagship MS-Word caret studio + 30-52px giant teleprompter + 10-finger hand + Govt Exam Presets (SSC/DSSSB/LDC/HC/CPCT) + Full/Half Mistake + Weak-Key Heatmap & Alt-Code."
+  },
+  {
+    "id": "phase5-pdfcomp",
+    "name": "Pro Hybrid PDF Studio v7.0",
+    "shortLabel": "PDF Studio",
+    "icon": "🗜️",
+    "version": "7.0.0",
+    "slot": "topbar-dock",
+    "styleVariant": "violet",
+    "loadMode": "lazy",
+    "enabled": true,
+    "order": 50,
+    "css": [
+      "./modules/guru-v70-pdf.css",
+      "./modules/guru-v70-pdf-tools.css"
+    ],
+    "js": [
+      "./modules/guru-v70-pdf-engine.js",
+      "./modules/guru-v70-pdf.js",
+      "./modules/guru-v70-pdf-tools.js"
+    ],
+    "globalExport": "GuruPdfComp",
+    "openMethod": "open",
+    "deepLinkTab": "pdf",
+    "desc": "Crash-free Web Worker + Disk-Spill PDF studio: True Hybrid Vector compression, Exam KB Presets, Before/After preview, Batch ZIP, Merge, Split, Watermark & Pro Image-to-PDF (0 KB idle RAM)."
+  }
+]

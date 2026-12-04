@@ -1,0 +1,369 @@
+/* ============================================================================
+ * TheGuru-ExamO v7.0 — Milestone 4 Flagship Hybrid PDF Studio Stylesheet
+ * ============================================================================
+ * Strict .pdf7-* namespace — Unified Midnight Indigo / Cyan / Violet Glass DNA.
+ * Includes Exam KB Presets, Before/After Curtain Slider & Milestone 5 Tool Tabs.
+ */
+
+body.pdfcomp-active {
+  overflow: hidden !important;
+  height: var(--app-vvh, 100dvh) !important;
+  max-height: var(--app-vvh, 100dvh) !important;
+}
+
+#pdf7Overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 8050;
+  width: 100%;
+  height: var(--app-vvh, 100dvh);
+  max-height: var(--app-vvh, 100dvh);
+  background: radial-gradient(circle at 10% 8%, rgba(88, 28, 135, 0.24), transparent 44%),
+              radial-gradient(circle at 90% 92%, rgba(14, 165, 233, 0.20), transparent 45%),
+              var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-top: max(0px, env(safe-area-inset-top));
+  padding-bottom: max(0px, env(safe-area-inset-bottom));
+  padding-left: max(0px, env(safe-area-inset-left));
+  padding-right: max(0px, env(safe-area-inset-right));
+}
+#pdf7Overlay.hidden { display: none !important; }
+
+.pdf7-hdr {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 16px;
+  background: var(--v7-surface-glass, var(--surface));
+  border-bottom: 1.5px solid var(--v7-surface-border, var(--border));
+  box-shadow: 0 8px 24px -14px rgba(2, 6, 23, 0.32);
+  z-index: 5;
+}
+.pdf7-hdr-left, .pdf7-hdr-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pdf7-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: clamp(10px, 2vw, 20px);
+}
+.pdf7-container {
+  width: min(1140px, 100%);
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+
+/* Unified Royal Hero */
+.pdf7-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: clamp(16px, 2.4vw, 22px);
+  border-radius: 22px;
+  background: linear-gradient(135deg, #090d1a 0%, #311068 48%, #0f4c81 100%);
+  color: #f8fafc;
+  border: 1px solid rgba(196, 181, 253, 0.36);
+  box-shadow: 0 22px 46px -18px rgba(2, 6, 23, 0.58);
+}
+.pdf7-hero h2 { margin: 4px 0; font-size: clamp(1.2rem, 2.6vw, 1.62rem); color: #ffffff; }
+.pdf7-hero p { margin: 0; font-size: 0.85rem; color: #cbd5e1; max-width: 64ch; }
+
+.pdf7-ram-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  color: #a7f3d0;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+/* Open-Ended Workspace Tool Tabs (Compress + Milestone 5 Batch/Merge/Split/Watermark/Img2Pdf) */
+.pdf7-tabs-bar {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--v7-surface-glass, var(--surface));
+  border: 1px solid var(--v7-surface-border, var(--border));
+}
+.pdf7-tab-btn {
+  flex: 1 1 135px;
+  min-height: 40px;
+  padding: 7px 12px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.14s ease;
+}
+.pdf7-tab-btn:hover { background: var(--surface-2); }
+.pdf7-tab-btn.active {
+  background: linear-gradient(135deg, #4c1d95 0%, #2563eb 58%, #0d9488 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 18px -6px rgba(76, 29, 149, 0.48);
+}
+
+.pdf7-pane { display: grid; gap: 14px; }
+.pdf7-pane.hidden { display: none !important; }
+
+.pdf7-card {
+  padding: clamp(14px, 2vw, 18px);
+  border-radius: 20px;
+  background: var(--v7-surface-glass, var(--surface));
+  border: 1px solid var(--v7-surface-border, var(--border));
+  box-shadow: var(--v7-surface-shadow, var(--shadow-3d));
+}
+.pdf7-card h3 { margin: 0 0 10px; font-size: 0.96rem; color: var(--text); }
+
+.pdf7-drop {
+  border: 2.5px dashed #8b5cf6;
+  border-radius: 18px;
+  padding: 28px 16px;
+  text-align: center;
+  background: rgba(139, 92, 246, 0.07);
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+.pdf7-drop:hover, .pdf7-drop.over {
+  background: rgba(139, 92, 246, 0.16);
+  border-color: #38bdf8;
+  transform: translateY(-1px);
+}
+
+/* Compression Mode Tiles */
+.pdf7-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.pdf7-mode-tile {
+  padding: 12px 14px;
+  border-radius: 15px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color 0.15s ease, transform 0.14s ease, background 0.15s ease;
+}
+.pdf7-mode-tile:hover { border-color: #8b5cf6; transform: translateY(-2px); }
+.pdf7-mode-tile.active {
+  border-color: #38bdf8;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.16), rgba(14, 165, 233, 0.14));
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.24);
+}
+.pdf7-mode-tile strong { font-size: 0.88rem; }
+.pdf7-mode-tile span { font-size: 0.74rem; color: var(--text-2); font-weight: 600; }
+
+/* 1-Click Exam Form KB Presets Strip */
+.pdf7-kb-row {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  align-items: center;
+}
+.pdf7-kb-chip {
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(139, 92, 246, 0.42);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.pdf7-kb-chip:hover { border-color: #38bdf8; transform: translateY(-1px); }
+.pdf7-kb-chip.active {
+  background: linear-gradient(135deg, #6d28d9, #0284c7);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+/* Before vs After Visual Quality Split Curtain Preview */
+.pdf7-compare-card {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(9, 13, 26, 0.90);
+  border: 1.5px solid rgba(56, 189, 248, 0.36);
+  color: #f8fafc;
+}
+.pdf7-compare-card.hidden { display: none !important; }
+.pdf7-compare-stage {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  height: clamp(240px, 42dvh, 420px);
+  margin: 10px auto;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #020617;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  user-select: none;
+}
+.pdf7-compare-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.pdf7-compare-after-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(0 0 0 var(--split, 50%));
+}
+.pdf7-compare-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split, 50%);
+  width: 3px;
+  background: #38bdf8;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
+  pointer-events: none;
+}
+.pdf7-compare-lbl {
+  position: absolute;
+  top: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: rgba(9, 13, 26, 0.82);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+.pdf7-compare-lbl.left { left: 10px; }
+.pdf7-compare-lbl.right { right: 10px; color: #5eead4; border-color: rgba(45, 212, 191, 0.45); }
+
+/* Page Inspector Grid */
+.pdf7-pages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 9px;
+  max-height: 255px;
+  overflow-y: auto;
+  padding: 4px;
+}
+.pdf7-page-tile {
+  border-radius: 12px;
+  padding: 6px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.pdf7-page-tile.is-skipped { opacity: 0.42; border-style: dashed; }
+.pdf7-page-thumb {
+  width: 100%;
+  height: 114px;
+  border-radius: 8px;
+  background: #0f172a;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.pdf7-page-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.pdf7-page-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+.pdf7-mini-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.pdf7-mini-btn:hover { border-color: #38bdf8; }
+
+/* Cinematic Processing Stage + Live Shayari Slot */
+.pdf7-prog-wrap {
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--v7-surface-glass, var(--surface));
+  border: 1.5px solid rgba(139, 92, 246, 0.48);
+  box-shadow: 0 18px 40px -16px rgba(2, 6, 23, 0.45);
+}
+.pdf7-prog-wrap.hidden { display: none !important; }
+.pdf7-prog-track {
+  width: 100%;
+  height: 13px;
+  border-radius: 999px;
+  background: var(--bg-2);
+  overflow: hidden;
+  margin: 9px 0;
+}
+.pdf7-prog-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8b5cf6, #0ea5e9, #14b8a6);
+  transition: width 0.2s ease;
+}
+
+/* Result Summary Grid */
+.pdf7-res-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.pdf7-res-box {
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.pdf7-res-box strong { display: block; font-size: 1.38rem; color: var(--primary-2, #0ea5e9); margin-top: 2px; }
+.pdf7-res-box.saved strong { color: #10b981; }

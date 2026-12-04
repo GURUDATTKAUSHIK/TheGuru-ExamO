@@ -1,0 +1,199 @@
+/* ============================================================================
+ * TheGuru-ExamO v7.0 — Kinetic Shayari & Quotes Ribbon + Processing Flasher
+ * ============================================================================
+ * Strict .shyr-* namespace — pure GPU CSS continuous movement + pause on hover.
+ */
+
+.shyr-shell {
+  position: relative;
+  border-radius: 20px;
+  padding: 14px 0 16px;
+  background: linear-gradient(135deg, rgba(9, 13, 26, 0.94) 0%, rgba(18, 33, 72, 0.92) 52%, rgba(13, 94, 99, 0.88) 100%);
+  border: 1.5px solid rgba(125, 211, 252, 0.34);
+  box-shadow: 0 20px 44px -18px rgba(2, 6, 23, 0.56);
+  color: #f8fafc;
+  overflow: hidden;
+  margin: 12px 0;
+}
+.shyr-shell.hidden { display: none !important; }
+
+.shyr-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 0 16px 10px;
+}
+.shyr-hdr-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.shyr-title-badge {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(125, 211, 252, 0.38);
+  color: #bae6fd;
+}
+
+@keyframes shyrStreamFlow {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes shyrCardFloat {
+  0%, 100% { transform: translate3d(0, 0px, 0); }
+  50%      { transform: translate3d(0, -5px, 0); }
+}
+
+.shyr-marquee-viewport {
+  position: relative;
+  overflow: hidden;
+  padding: 6px 0;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.shyr-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  will-change: transform;
+  animation: shyrStreamFlow var(--shyr-speed, 32s) linear infinite;
+}
+
+.shyr-marquee-viewport:hover .shyr-track,
+.shyr-shell.is-paused .shyr-track,
+body.exam-active .shyr-track,
+body.typing-active .shyr-track {
+  animation-play-state: paused !important;
+}
+
+.shyr-card {
+  position: relative;
+  width: min(82vw, 355px);
+  flex: 0 0 auto;
+  padding: 15px 16px 12px;
+  border-radius: 17px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(15, 23, 42, 0.62) 100%);
+  border: 1px solid rgba(186, 230, 253, 0.28);
+  box-shadow: 0 14px 28px -14px rgba(2, 6, 23, 0.55);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  animation: shyrCardFloat 5.5s ease-in-out infinite;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.shyr-card:nth-child(even) {
+  animation-delay: -2.7s;
+}
+.shyr-card:hover {
+  border-color: rgba(56, 189, 248, 0.78);
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.18) 0%, rgba(15, 23, 42, 0.78) 100%);
+}
+
+html[data-v7-tier="lite"] .shyr-card {
+  animation: none !important;
+}
+
+.shyr-text {
+  font-family: 'Noto Sans Devanagari', 'Kalam', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.62;
+  color: #f8fafc;
+  white-space: normal;
+}
+
+.shyr-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid rgba(148, 163, 184, 0.22);
+  padding-top: 8px;
+}
+
+.shyr-author {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #7dd3fc;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shyr-tag {
+  font-size: 0.66rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.22);
+  color: #5eead4;
+  border: 1px solid rgba(45, 212, 191, 0.35);
+}
+
+.shyr-acts {
+  display: flex;
+  gap: 5px;
+  flex: 0 0 auto;
+}
+.shyr-mini-btn {
+  border: 1px solid rgba(186, 230, 253, 0.30);
+  background: rgba(15, 23, 42, 0.65);
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.shyr-mini-btn:hover {
+  background: rgba(14, 165, 233, 0.35);
+  border-color: #7dd3fc;
+  color: #ffffff;
+}
+
+/* ==================== PROCESSING STAGE SHAYARI FLASHER (PDF & LONG TASKS) ==================== */
+.shyr-flash-stage {
+  margin-top: 12px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(9, 13, 26, 0.95) 0%, rgba(30, 58, 138, 0.90) 58%, rgba(13, 148, 136, 0.85) 100%);
+  border: 1px solid rgba(125, 211, 252, 0.42);
+  color: #f8fafc;
+  text-align: center;
+  box-shadow: 0 18px 36px -14px rgba(2, 6, 23, 0.50);
+  position: relative;
+  overflow: hidden;
+}
+.shyr-flash-quote {
+  font-family: 'Noto Sans Devanagari', 'Kalam', 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(0.98rem, 2.2vw, 1.18rem);
+  font-weight: 700;
+  line-height: 1.68;
+  color: #ffffff;
+  margin: 8px 0 6px;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.shyr-flash-quote.is-fading {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.shyr-flash-author {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #7dd3fc;
+}

@@ -1,0 +1,258 @@
+/* ============================================================================
+ * TheGuru-ExamO v7.0 — Milestone 3: Pro Typing Exam Suite, Heatmap & Alt-Code
+ * ============================================================================
+ * Strict .typ7p-* namespace — seamlessly extends Milestone 2 via GuruTyping API.
+ */
+
+/* 1. Indian Govt Exam Preset Strip */
+.typ7p-preset-card {
+  padding: clamp(13px, 1.8vw, 18px);
+  border-radius: 20px;
+  background: var(--v7-surface-glass, var(--surface));
+  border: 1.5px solid rgba(56, 189, 248, 0.36);
+  box-shadow: var(--v7-surface-shadow, var(--shadow-3d));
+}
+.typ7p-preset-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.typ7p-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 172px), 1fr));
+  gap: 8px;
+}
+.typ7p-preset-btn {
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+}
+.typ7p-preset-btn:hover {
+  border-color: #38bdf8;
+  transform: translateY(-2px);
+}
+.typ7p-preset-btn.active {
+  border-color: #14b8a6;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(20, 184, 166, 0.16));
+  box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.25);
+}
+.typ7p-preset-btn strong { font-size: 0.84rem; color: var(--text); }
+.typ7p-preset-btn span { font-size: 0.71rem; color: var(--text-2); font-weight: 700; }
+
+/* 2. Active Arena Pro Telemetry & Alt-Code Quick Strip */
+.typ7p-arena-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 12px;
+  border-radius: 13px;
+  background: rgba(9, 13, 26, 0.86);
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  color: #e2e8f0;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+.typ7p-strip-pills {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.typ7p-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+}
+.typ7p-pill.is-teal { background: rgba(20, 184, 166, 0.18); color: #5eead4; }
+.typ7p-pill.is-amber { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+
+/* 3. Forensic Full/Half Mistake Breakdown Grid */
+.typ7p-res-section {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+}
+.typ7p-res-section h4 {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.typ7p-err-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 8px;
+}
+.typ7p-err-box {
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.typ7p-err-box span { display: block; font-size: 0.7rem; font-weight: 800; color: var(--text-2); }
+.typ7p-err-box strong { display: block; font-size: 1.24rem; margin-top: 2px; color: var(--text); }
+.typ7p-err-box.is-full strong { color: #f43f5e; }
+.typ7p-err-box.is-half strong { color: #f59e0b; }
+.typ7p-err-box.is-ok strong { color: #10b981; }
+
+/* 4. Interactive Weak-Key Keyboard Heatmap */
+.typ7p-hm-kbd {
+  display: grid;
+  gap: 5px;
+  margin-top: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.typ7p-hm-row {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  min-width: 520px;
+}
+.typ7p-hm-key {
+  min-width: 36px;
+  flex: 1 1 0;
+  max-width: 56px;
+  height: 44px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-2);
+  line-height: 1.1;
+}
+.typ7p-hm-key .hm-pct { font-size: 0.6rem; font-weight: 800; opacity: 0.88; }
+.typ7p-hm-key.hm-good {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(16, 185, 129, 0.65);
+  color: #059669;
+}
+html[data-theme="dark"] .typ7p-hm-key.hm-good { color: #34d399; }
+.typ7p-hm-key.hm-mid {
+  background: rgba(245, 158, 11, 0.20);
+  border-color: rgba(245, 158, 11, 0.72);
+  color: #b45309;
+}
+html[data-theme="dark"] .typ7p-hm-key.hm-mid { color: #fbbf24; }
+.typ7p-hm-key.hm-bad {
+  background: rgba(244, 63, 94, 0.24);
+  border-color: rgba(244, 63, 94, 0.82);
+  color: #e11d48;
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.28);
+}
+html[data-theme="dark"] .typ7p-hm-key.hm-bad { color: #fda4af; }
+
+.typ7p-weak-chips {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.typ7p-weak-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: rgba(244, 63, 94, 0.14);
+  border: 1px solid rgba(244, 63, 94, 0.44);
+  color: #e11d48;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+html[data-theme="dark"] .typ7p-weak-chip { color: #fda4af; }
+
+/* 5. Hindi Alt-Code Cheat Sheet Modal */
+#typ7pAltModal {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: rgba(2, 6, 23, 0.74);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+#typ7pAltModal.hidden { display: none !important; }
+.typ7p-alt-card {
+  width: min(760px, 100%);
+  max-height: calc(var(--app-vvh, 100dvh) - 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  box-shadow: 0 28px 66px rgba(2, 6, 23, 0.62);
+  overflow: hidden;
+}
+.typ7p-alt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  overflow-y: auto;
+  padding: 2px;
+}
+.typ7p-alt-tile {
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, transform 0.12s ease;
+}
+.typ7p-alt-tile:hover {
+  border-color: #14b8a6;
+  transform: translateY(-1px);
+}
+.typ7p-alt-char {
+  font-family: 'Noto Sans Devanagari', 'Nirmala UI', sans-serif;
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: #0ea5e9;
+  min-width: 30px;
+  text-align: center;
+}
+.typ7p-alt-info {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.72rem;
+  font-weight: 800;
+  min-width: 0;
+}
+.typ7p-alt-info small { color: var(--text-2); font-weight: 600; font-size: 0.66rem; }

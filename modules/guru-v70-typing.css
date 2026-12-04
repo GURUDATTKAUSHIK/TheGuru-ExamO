@@ -1,0 +1,557 @@
+/* ============================================================================
+ * TheGuru-ExamO v7.0 — Milestone 2 Flagship Pro Typing Studio Stylesheet
+ * ============================================================================
+ * Strict .typ7-* namespace — matches Unified Midnight Indigo / Cyan / Teal DNA.
+ *  - MS Word Smooth Floating Glide Caret (GPU translate3d, solid-on-type)
+ *  - Giant Typist-First Teleprompter (default 32px, range 22px-52px)
+ *  - Devanagari-Safe Line Spacing (2.25) so Hindi matras NEVER clip
+ *  - Color-Coded 10-Finger Keyboard + Interactive Dual-Hand Visual SVG Guide
+ */
+
+body.typing-active {
+  overflow: hidden !important;
+  height: var(--app-vvh, 100dvh) !important;
+  max-height: var(--app-vvh, 100dvh) !important;
+}
+
+#typ7Overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 8000;
+  width: 100%;
+  height: var(--app-vvh, 100dvh);
+  max-height: var(--app-vvh, 100dvh);
+  background: radial-gradient(circle at 12% 10%, rgba(30, 58, 138, 0.22), transparent 45%),
+              radial-gradient(circle at 88% 90%, rgba(13, 148, 136, 0.20), transparent 45%),
+              var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-top: max(0px, env(safe-area-inset-top));
+  padding-bottom: max(0px, env(safe-area-inset-bottom));
+  padding-left: max(0px, env(safe-area-inset-left));
+  padding-right: max(0px, env(safe-area-inset-right));
+}
+#typ7Overlay.hidden { display: none !important; }
+
+/* Permanent Flagship Header inside Typing Studio */
+.typ7-hdr {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 16px;
+  background: var(--v7-surface-glass, var(--surface));
+  border-bottom: 1.5px solid var(--v7-surface-border, var(--border));
+  box-shadow: 0 8px 24px -14px rgba(2, 6, 23, 0.35);
+  z-index: 6;
+}
+#typ7Overlay.arena-focus .typ7-hdr {
+  padding: 6px 14px;
+  background: rgba(9, 13, 26, 0.96);
+  color: #f8fafc;
+  border-bottom-color: rgba(56, 189, 248, 0.34);
+}
+.typ7-hdr-left, .typ7-hdr-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.typ7-sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-2);
+  cursor: pointer;
+}
+.typ7-sync-pill.pending { border-color: rgba(245, 158, 11, 0.6); background: rgba(245, 158, 11, 0.14); color: #f59e0b; }
+.typ7-sync-pill.offline { border-color: rgba(244, 63, 94, 0.5); background: rgba(244, 63, 94, 0.12); color: #f43f5e; }
+
+.typ7-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: clamp(10px, 1.8vw, 18px);
+}
+.typ7-container {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+#typ7Overlay.arena-focus .typ7-container {
+  width: min(1280px, 100%);
+}
+
+.typ7-pane { display: grid; gap: 14px; }
+.typ7-pane.hidden { display: none !important; }
+
+/* Unified Royal Hero */
+.typ7-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: clamp(16px, 2.4vw, 24px);
+  border-radius: 22px;
+  background: linear-gradient(135deg, #090d1a 0%, #152b69 52%, #0c7a72 100%);
+  color: #f8fafc;
+  border: 1px solid rgba(125, 211, 252, 0.36);
+  box-shadow: 0 22px 46px -18px rgba(2, 6, 23, 0.60);
+}
+.typ7-hero h2 { margin: 4px 0; font-size: clamp(1.24rem, 2.7vw, 1.66rem); color: #ffffff; }
+.typ7-hero p { margin: 0; font-size: 0.85rem; color: #cbd5e1; max-width: 64ch; }
+
+.typ7-card {
+  padding: clamp(14px, 2vw, 18px);
+  border-radius: 20px;
+  background: var(--v7-surface-glass, var(--surface));
+  border: 1px solid var(--v7-surface-border, var(--border));
+  box-shadow: var(--v7-surface-shadow, var(--shadow-3d));
+}
+.typ7-card h3 { margin: 0 0 10px; font-size: 0.96rem; color: var(--text); display: flex; align-items: center; gap: 7px; }
+
+.typ7-seg-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.typ7-seg-btn {
+  min-height: 38px;
+  padding: 6px 13px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+.typ7-seg-btn:hover { border-color: #0ea5e9; transform: translateY(-1px); }
+.typ7-seg-btn.active {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 58%, #14b8a6 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 6px 16px -4px rgba(14, 165, 233, 0.45);
+}
+
+.typ7-passage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr));
+  gap: 10px;
+  max-height: 310px;
+  overflow-y: auto;
+  padding: 3px;
+}
+.typ7-p-item {
+  padding: 12px 14px;
+  border-radius: 15px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+.typ7-p-item:hover { border-color: #38bdf8; transform: translateY(-2px); }
+.typ7-p-item.active {
+  border-color: #14b8a6;
+  background: rgba(20, 184, 166, 0.12);
+  box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.28);
+}
+.typ7-p-title { font-weight: 800; font-size: 0.89rem; color: var(--text); }
+.typ7-p-snippet {
+  font-size: 0.8rem;
+  color: var(--text-2);
+  line-height: 1.48;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ==================== ACTIVE ARENA: TELEMETRY HUD ==================== */
+.typ7-arena-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.typ7-font-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+.typ7-font-ctrl input[type="range"] { width: 84px; accent-color: #0ea5e9; cursor: pointer; }
+
+.typ7-hud {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+}
+.typ7-stat {
+  padding: 9px 12px;
+  border-radius: 15px;
+  background: var(--v7-surface-glass, var(--surface));
+  border: 1.5px solid var(--v7-surface-border, var(--border));
+  text-align: center;
+}
+.typ7-stat-lbl {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-2);
+}
+.typ7-stat-val {
+  font-size: clamp(1.2rem, 2.5vw, 1.62rem);
+  font-weight: 900;
+  color: var(--primary-2, #0ea5e9);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  margin-top: 2px;
+}
+.typ7-stat.is-timer {
+  border-color: rgba(14, 165, 233, 0.58);
+  background: rgba(14, 165, 233, 0.10);
+}
+.typ7-stat.is-timer.urgent {
+  border-color: #f43f5e;
+  background: rgba(244, 63, 94, 0.14);
+}
+.typ7-stat.is-timer.urgent .typ7-stat-val { color: #f43f5e; }
+
+/* ==================== GIANT 3-LINE TELEPROMPTER + MS WORD GLIDE CARET ==================== */
+.typ7-stage-shell {
+  position: relative;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 2px solid rgba(56, 189, 248, 0.42);
+  box-shadow: 0 22px 48px -20px rgba(2, 6, 23, 0.45), inset 0 2px 12px rgba(2, 6, 23, 0.06);
+  padding: clamp(16px, 2.4vw, 26px) clamp(18px, 3vw, 32px);
+  cursor: text;
+  overflow: hidden;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.typ7-stage-shell.is-focused {
+  border-color: #14b8a6;
+  box-shadow: 0 24px 52px -18px rgba(20, 184, 166, 0.34), 0 0 0 3px rgba(20, 184, 166, 0.16);
+}
+.typ7-stage-shell.is-error-flash {
+  border-color: rgba(244, 63, 94, 0.78);
+}
+
+/* Exactly 3 comfortable giant lines visible with soft teleprompter fade */
+.typ7-teleprompter {
+  position: relative;
+  height: calc(var(--typ7-fs, 32px) * var(--typ7-lh, 2.15) * 3.15);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, #000 18%, #000 80%, rgba(0,0,0,0.32) 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, #000 18%, #000 80%, rgba(0,0,0,0.32) 100%);
+}
+
+.typ7-track {
+  position: relative;
+  font-size: var(--typ7-fs, 32px);
+  line-height: var(--typ7-lh, 2.15);
+  letter-spacing: 0.01em;
+  word-spacing: 0.14em;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 6px 4px 120px 4px;
+}
+.typ7-track.lang-en {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --typ7-lh: 2.0;
+}
+.typ7-track.lang-hi {
+  font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif;
+  --typ7-lh: 2.28; /* Extra headroom so Devanagari upper/lower matras NEVER touch! */
+}
+
+.typ7-w {
+  display: inline-block;
+  margin-right: 0.36em;
+  border-radius: 8px;
+  padding: 0 3px;
+  vertical-align: top;
+}
+.typ7-w.cur {
+  background: rgba(14, 165, 233, 0.10);
+}
+.typ7-track.no-hl .typ7-w.cur {
+  background: transparent;
+}
+.typ7-w.w-err {
+  text-decoration: underline wavy rgba(244, 63, 94, 0.72);
+  text-underline-offset: 6px;
+}
+
+.typ7-c {
+  display: inline;
+  color: var(--text-2);
+  opacity: 0.72;
+}
+.typ7-c.ok {
+  color: #059669;
+  opacity: 1;
+}
+html[data-theme="dark"] .typ7-c.ok {
+  color: #34d399;
+}
+.typ7-c.err {
+  color: #e11d48;
+  background: rgba(244, 63, 94, 0.18);
+  border-radius: 4px;
+  opacity: 1;
+}
+html[data-theme="dark"] .typ7-c.err {
+  color: #fda4af;
+}
+.typ7-c.extra {
+  color: #be123c;
+  background: rgba(244, 63, 94, 0.24);
+  border-radius: 4px;
+  opacity: 0.92;
+}
+
+/* MS WORD SMOOTH FLOATING GLIDE CARET (Separate GPU Layer — Zero Jump!) */
+@keyframes typ7CaretBreathe {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.12; }
+}
+.typ7-caret {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3.5px;
+  height: calc(var(--typ7-fs, 32px) * 1.24);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #38bdf8 0%, #14b8a6 100%);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.78), 0 0 4px rgba(20, 184, 166, 0.9);
+  pointer-events: none;
+  z-index: 4;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+  transition: transform 78ms cubic-bezier(0.2, 0.85, 0.25, 1);
+  animation: typ7CaretBreathe 1.05s ease-in-out infinite;
+}
+.typ7-caret.is-typing {
+  animation: none !important;
+  opacity: 1 !important;
+}
+.typ7-caret.is-err {
+  background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+  box-shadow: 0 0 12px rgba(244, 63, 94, 0.85);
+}
+
+/* Direct seamless invisible IME trap OR optional visible Split-Box Exam Input */
+.typ7-hidden-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  z-index: 5;
+  cursor: text;
+  font-size: 18px; /* prevents iOS zoom on focus */
+}
+
+.typ7-split-input {
+  width: 100%;
+  min-height: 62px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  border: 2px solid #0ea5e9;
+  background: var(--surface);
+  color: var(--text);
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  outline: none;
+}
+.typ7-split-input.lang-hi { font-family: 'Noto Sans Devanagari', 'Nirmala UI', sans-serif; }
+.typ7-split-input.hidden { display: none !important; }
+
+.typ7-focus-hint {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  background: rgba(9, 13, 26, 0.42);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.96rem;
+  border-radius: 20px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.typ7-stage-shell.needs-focus .typ7-focus-hint {
+  opacity: 1;
+}
+
+/* ==================== 10-FINGER COLOR KEYBOARD + DUAL-HAND VISUAL TUTOR ==================== */
+.typ7-tutor-dock {
+  display: grid;
+  grid-template-columns: 1fr 270px;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--v7-surface-glass, var(--surface));
+  border: 1px solid var(--v7-surface-border, var(--border));
+  user-select: none;
+}
+.typ7-tutor-dock.hidden { display: none !important; }
+
+.typ7-kbd-grid { display: grid; gap: 5px; }
+.typ7-kbd-row { display: flex; justify-content: center; gap: 4px; }
+
+.typ7-key {
+  min-width: 34px;
+  flex: 1 1 0;
+  max-width: 56px;
+  height: 42px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  border-bottom-width: 3px;
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text);
+  position: relative;
+  transition: transform 0.09s ease, background 0.09s ease;
+}
+.typ7-key .k-en { font-size: 0.62rem; opacity: 0.68; }
+.typ7-key .k-hi { font-size: 0.92rem; color: var(--primary-2); font-family: 'Noto Sans Devanagari', sans-serif; line-height: 1.05; }
+.typ7-key.k-space { max-width: 280px; flex: 5 1 0; }
+.typ7-key.k-shift { max-width: 94px; flex: 1.8 1 0; font-size: 0.68rem; }
+
+/* Subtle finger-zone bottom accent bar on every key */
+.typ7-key[data-f="LP"] { border-bottom-color: #f43f5e; }
+.typ7-key[data-f="LR"] { border-bottom-color: #f59e0b; }
+.typ7-key[data-f="LM"] { border-bottom-color: #10b981; }
+.typ7-key[data-f="LI"] { border-bottom-color: #0ea5e9; }
+.typ7-key[data-f="RI"] { border-bottom-color: #06b6d4; }
+.typ7-key[data-f="RM"] { border-bottom-color: #22c55e; }
+.typ7-key[data-f="RR"] { border-bottom-color: #eab308; }
+.typ7-key[data-f="RP"] { border-bottom-color: #ec4899; }
+.typ7-key[data-f="RT"], .typ7-key[data-f="LT"] { border-bottom-color: #8b5cf6; }
+
+.typ7-key.k-hint {
+  background: linear-gradient(135deg, #0284c7, #14b8a6) !important;
+  color: #ffffff !important;
+  border-color: #7dd3fc !important;
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 8px 18px -4px rgba(14, 165, 233, 0.55);
+}
+.typ7-key.k-hint .k-en, .typ7-key.k-hint .k-hi { color: #ffffff !important; opacity: 1; }
+
+/* Visual 10-Finger Hands Panel */
+.typ7-hands-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(9, 13, 26, 0.88);
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  color: #f8fafc;
+}
+.typ7-hands-svg { width: 100%; max-width: 245px; height: auto; display: block; }
+.typ7-finger-seg {
+  fill: rgba(148, 163, 184, 0.26);
+  stroke: rgba(203, 213, 225, 0.45);
+  stroke-width: 1.5;
+  transition: fill 0.14s ease, filter 0.14s ease;
+}
+.typ7-finger-seg.is-active {
+  fill: #14b8a6;
+  stroke: #ffffff;
+  filter: drop-shadow(0 0 8px rgba(45, 212, 191, 0.95));
+}
+.typ7-finger-badge {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #7dd3fc;
+  text-align: center;
+  min-height: 20px;
+}
+
+/* ==================== RESULT SCORECARD & EXTENSION SLOTS ==================== */
+.typ7-res-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+.typ7-res-kpi {
+  padding: 13px;
+  border-radius: 15px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.typ7-res-kpi strong { display: block; font-size: 1.55rem; color: var(--primary-2, #0ea5e9); margin-top: 3px; }
+.typ7-diff-box {
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  max-height: 220px;
+  overflow-y: auto;
+  line-height: 2.0;
+  font-size: 0.98rem;
+}
+.typ7-diff-ok { color: #059669; margin-right: 6px; }
+html[data-theme="dark"] .typ7-diff-ok { color: #34d399; }
+.typ7-diff-err {
+  display: inline-block;
+  padding: 0 6px;
+  margin: 0 5px 3px 0;
+  border-radius: 6px;
+  background: rgba(244, 63, 94, 0.16);
+  color: #e11d48;
+  font-weight: 700;
+}
+html[data-theme="dark"] .typ7-diff-err { color: #fda4af; }
+
+@media (max-width: 920px) {
+  .typ7-tutor-dock { grid-template-columns: 1fr; }
+  .typ7-hands-box { flex-direction: row; justify-content: space-between; }
+  .typ7-hands-svg { max-width: 170px; }
+}
+@media (max-width: 720px) {
+  .typ7-hdr { padding: 7px 10px; }
+  .typ7-hud { grid-template-columns: repeat(3, 1fr); }
+  .typ7-stage-shell { padding: 12px 14px; }
+  .typ7-tutor-dock { display: none !important; } /* Native virtual keyboard on phones */
+}

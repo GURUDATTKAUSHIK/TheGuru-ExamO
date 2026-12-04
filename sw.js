@@ -1,17 +1,20 @@
 /* ============================================================================
- * TheGuru-ExamO v6.2.5 — Final Unified Offline-First Service Worker (sw.js)
+ * TheGuru-ExamO v7.0.0 — Dynamic Open-Ended Offline Service Worker (sw.js)
  * ============================================================================
- * Pre-caches ALL 5 PHASES (Core + Student/Roster + 3D Media + Typing + PDF Tool)
- * AND caches pdf.js CDN bundle on 1st load so PDF compression works 100% offline!
+ *  OPEN-ENDED PWA DESIGN:
+ *   - Reads `./modules/registry.json` dynamically on install & auto-caches EVERY
+ *     module's CSS + JS — so adding future modules NEVER requires editing sw.js!
+ *   - 4.5s Network Timeout on navigation -> instant offline shell fallback.
+ *   - Caches pdf.js & pdf-lib offline after 1st load + bounded lh3 media cache.
  */
 
-const SW_VERSION = '6.2.5';
+const SW_VERSION = '7.0.0';
 const SHELL_CACHE = 'guru-examo-shell-v' + SW_VERSION;
 const MEDIA_CACHE = 'guru-examo-media-v' + SW_VERSION;
 const MAX_MEDIA_ENTRIES = 60;
 const NAV_TIMEOUT_MS = 4500;
 
-const PRECACHE_URLS = [
+const CORE_PRECACHE = [
   './',
   './index.html',
   './manifest.webmanifest',
@@ -25,26 +28,38 @@ const PRECACHE_URLS = [
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
   './core/guru-v62-core.css',
+  './core/guru-v70-shell.css',
   './core/guru-v62-core.js',
-  './modules/guru-v62-phase2.css',
-  './modules/guru-v62-phase2.js',
-  './modules/guru-v62-phase3.css',
-  './modules/guru-v62-phase3.js',
-  './modules/guru-v62-typing.css',
-  './modules/guru-v62-typing.js',
-  './modules/guru-v62-pdfcomp.css',
-  './modules/guru-v62-pdfcomp.js'
+  './core/guru-os-kernel.js',
+  './modules/registry.json'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(SHELL_CACHE).then((cache) =>
-      Promise.allSettled(
-        PRECACHE_URLS.map((url) =>
-          cache.add(new Request(url, { cache: 'reload' })).catch(() => null)
-        )
-      )
-    )
+    caches.open(SHELL_CACHE).then(async (cache) => {
+      const urls = CORE_PRECACHE.slice();
+      try {
+        const regRes = await fetch('./modules/registry.json', { cache: 'reload' });
+        if (regRes && regRes.ok) {
+          const list = await regRes.clone().json();
+          await cache.put('./modules/registry.json', regRes);
+          if (Array.isArray(list)) {
+            list.forEach((m) => {
+              if (!m) return;
+              const cs = Array.isArray(m.css) ? m.css : (m.css ? [m.css] : []);
+              const js = Array.isArray(m.js) ? m.js : (m.js ? [m.js] : []);
+              cs.forEach((u) => urls.push(u));
+              js.forEach((u) => urls.push(u));
+            });
+          }
+        }
+      } catch (_) {}
+
+      const unique = Array.from(new Set(urls));
+      await Promise.allSettled(
+        unique.map((u) => cache.add(new Request(u, { cache: 'reload' })).catch(() => null))
+      );
+    })
   );
 });
 
@@ -111,6 +126,23 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Registry JSON -> Network-First (4.5s) with Cache Fallback so new modules show up immediately!
+  if (url.origin === self.location.origin && url.pathname.endsWith('/modules/registry.json')) {
+    event.respondWith(
+      fetchWithTimeout(req, NAV_TIMEOUT_MS)
+        .then((res) => {
+          if (res && res.ok) {
+            const clone = res.clone();
+            caches.open(SHELL_CACHE).then((c) => c.put(req, clone)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  // Navigation HTML -> Network-First (4.5s) with Offline Shell Fallback
   if (req.mode === 'navigate' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/')) {
     event.respondWith(
       fetchWithTimeout(req, NAV_TIMEOUT_MS)
@@ -126,6 +158,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Core, Modules, Fonts, Icons, PDF Libraries -> Stale-While-Revalidate / Cache-First
   if (
     (url.origin === self.location.origin &&
       (url.pathname.includes('/fonts/') ||
@@ -133,23 +166,26 @@ self.addEventListener('fetch', (event) => {
         url.pathname.includes('/core/') ||
         url.pathname.includes('/modules/') ||
         url.pathname.endsWith('.webmanifest'))) ||
-    (url.hostname === 'cdn.jsdelivr.net' && url.pathname.includes('pdfjs-dist'))
+    (url.hostname === 'cdn.jsdelivr.net' && (url.pathname.includes('pdfjs-dist') || url.pathname.includes('pdf-lib')))
   ) {
     event.respondWith(
-      caches.match(req).then((cached) => {
-        if (cached) return cached;
-        return fetch(req).then((res) => {
-          if (res && (res.ok || res.type === 'opaque')) {
-            const clone = res.clone();
-            caches.open(SHELL_CACHE).then((c) => c.put(req, clone)).catch(() => {});
-          }
-          return res;
-        });
+      caches.open(SHELL_CACHE).then(async (cache) => {
+        const cached = await cache.match(req);
+        const net = fetch(req)
+          .then((res) => {
+            if (res && (res.ok || res.type === 'opaque')) {
+              cache.put(req, res.clone()).catch(() => {});
+            }
+            return res;
+          })
+          .catch(() => null);
+        return cached || net || new Response('', { status: 504 });
       })
     );
     return;
   }
 
+  // Drive lh3 CDN gallery/hero images -> Bounded Stale-While-Revalidate
   if (url.hostname === 'lh3.googleusercontent.com') {
     event.respondWith(
       caches.open(MEDIA_CACHE).then(async (cache) => {

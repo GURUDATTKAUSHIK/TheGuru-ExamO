@@ -233,8 +233,11 @@ html[data-theme="dark"] .p2-badge-lock { color: #fbbf24; }
 }
 
 /* ==================== 2. DYNAMIC TEST LAUNCH STUDIO MODAL ==================== */
-#p2LaunchModal, #p2NameGateModal {
-  z-index: 7200;
+#p2LaunchModal {
+  z-index: 8200 !important;
+}
+#p2NameGateModal {
+  z-index: 9600 !important;
 }
 
 .p2-studio-card {
